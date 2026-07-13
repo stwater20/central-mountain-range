@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中央山脈擋了多少颱風?護國神山是真的嗎 ・ 颱風地形科普</title>
+<meta name="description" content="中央山脈真的能擋颱風嗎?護國神山是真的!用真實數據+氣象專家說法,解釋中央山脈如何破壞、削弱從太平洋來的颱風,搭配大量的梗。每筆都附來源。">
+<meta name="keywords" content="中央山脈,護國神山,颱風,颱風 減弱,地形,颱風 中央山脈,副中心,莫拉克,颱風科普,台灣颱風">
+<meta property="og:title" content="中央山脈,你才是挑戰者——護國神山擋颱風戰報">
+<meta property="og:description" content="用真實數據+氣象專家說法,解釋中央山脈怎麼破壞、削弱颱風。每一句梗背後都有出處。">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --bg:#0a1310; --bg2:#0f1b16; --ink:#cdd8d0; --muted:#6c7d74;
+    --accent:#5fae82; --gold:#c7a24e; --mood:#7fae8f; --paper:#0f1b16; --line:#20302a;
+    --stamp:#5fae82; --card-grad1:#0f1b16; --card-grad2:#0b1511;
+    --btn:#13211b; --btn-hover:#1b2d24; --rain:150,185,170;
+    --mtn-back:#0f1d17; --mtn-front:#0a1712;
+    --primary-grad1:#14271d; --primary-grad2:#0f1e17; --primary-border:#2f5a41; --primary-ink:#a9e0c0;
+  }
+  [data-theme="light"]{
+    --bg:#e9efe9; --bg2:#f3f7f2; --ink:#33413a; --muted:#7f8f85;
+    --accent:#3f8c63; --gold:#a9822f; --mood:#5f8a72; --paper:#fffdf9; --line:#dde6df;
+    --stamp:#3f8c63; --card-grad1:#fffdf9; --card-grad2:#f2f7f1;
+    --btn:#eaf0ea; --btn-hover:#dfe8df; --rain:120,150,135;
+    --mtn-back:#cfdcd2; --mtn-front:#b9cabe;
+    --primary-grad1:#e6f2ea; --primary-grad2:#dbecdf; --primary-border:#b6d6c1; --primary-ink:#2f6b46;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1100px 560px at 50% -12%, color-mix(in srgb, var(--accent) 16%, transparent) 0%, transparent 60%),
+      linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 74%, #000) 100%);
+    color:var(--ink);
+    font-family:"Georgia","Songti TC","Noto Serif TC",serif;
+    min-height:100vh; overflow-x:hidden; line-height:1.7;
+    transition:background .5s, color .5s;
+  }
+  #rain{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;}
+  #mtn{position:fixed;left:0;bottom:0;width:100%;height:min(26vh,210px);z-index:1;pointer-events:none;}
+  #mtn .m-back{fill:var(--mtn-back);opacity:.85;}
+  #mtn .m-front{fill:var(--mtn-front);}
+  .content{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:64px 22px 220px;}
+
+  #theme{position:fixed;top:18px;right:18px;z-index:5;width:44px;height:44px;border-radius:50%;
+    border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;
+    display:flex;align-items:center;justify-content:center;line-height:1;padding:0;
+    font-size:20px;font-family:-apple-system,"Segoe UI Emoji","Apple Color Emoji",sans-serif;
+    box-shadow:0 6px 20px rgba(0,0,0,.25);transition:background .25s,border-color .25s,transform .25s;}
+  #theme:hover{transform:scale(1.08);border-color:var(--accent);}
+
+  header{text-align:center;margin-bottom:48px;}
+  .kicker{letter-spacing:.35em;text-transform:uppercase;font-size:12px;color:var(--muted);font-family:-apple-system,"PingFang TC",sans-serif;}
+  h1{font-size:clamp(28px,6vw,44px);font-weight:400;margin:.4em 0 .2em;color:var(--ink);}
+  h1 .sub{display:block;font-size:15px;color:var(--muted);letter-spacing:.05em;margin-top:14px;font-style:italic;}
+  .envelope{font-size:40px;}
+
+  .card{background:linear-gradient(180deg,var(--card-grad1),var(--card-grad2));
+    border:1px solid var(--line);border-radius:16px;padding:34px 30px;
+    box-shadow:0 30px 80px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.03);
+    position:relative;overflow:hidden;}
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.6;}
+  .stamp{position:absolute;top:18px;right:-24px;transform:rotate(15deg);
+    border:3px solid var(--stamp);color:var(--stamp);padding:4px 34px;font-family:-apple-system,"PingFang TC",sans-serif;
+    font-weight:800;letter-spacing:.18em;font-size:15px;opacity:.66;border-radius:4px;}
+  .letterhead{font-size:12px;letter-spacing:.15em;color:var(--muted);text-transform:uppercase;
+    font-family:-apple-system,sans-serif;margin-bottom:20px;border-bottom:1px dashed var(--line);padding-bottom:14px;}
+  #quote{font-size:clamp(20px,3.6vw,27px);min-height:150px;color:var(--ink);transition:opacity .4s;}
+  #quote .zh{display:block;margin-top:18px;font-size:15px;color:var(--mood);font-style:normal;
+    font-family:"Songti TC","Noto Serif TC",serif;line-height:1.85;}
+  #quote .src, .reason .src{display:inline-block;margin-top:6px;font-size:12.5px;color:var(--gold);
+    font-family:-apple-system,sans-serif;font-style:normal;text-decoration:none;border-bottom:1px dotted var(--gold);}
+  .sign{margin-top:22px;font-size:14px;color:var(--muted);font-style:italic;text-align:right;}
+
+  .btn-row{display:flex;gap:12px;justify-content:center;margin-top:30px;flex-wrap:wrap;}
+  button{font-family:-apple-system,"PingFang TC",sans-serif;background:var(--btn);color:var(--ink);
+    border:1px solid var(--line);padding:13px 26px;border-radius:10px;font-size:15px;cursor:pointer;
+    transition:background .2s,border-color .2s,transform .2s;}
+  button:hover{background:var(--btn-hover);border-color:var(--accent);transform:translateY(-1px);}
+  button.primary{background:linear-gradient(180deg,var(--primary-grad1),var(--primary-grad2));
+    border-color:var(--primary-border);color:var(--primary-ink);}
+  button.primary:hover{border-color:var(--accent);filter:brightness(1.06);}
+  .counter{text-align:center;color:var(--muted);font-size:13px;margin-top:20px;font-family:-apple-system,sans-serif;font-style:italic;}
+
+  .share{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:24px;flex-wrap:wrap;}
+  .share .lbl{font-size:12px;color:var(--muted);font-family:-apple-system,sans-serif;letter-spacing:.15em;text-transform:uppercase;margin-right:4px;}
+  .share a,.share button.s{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;
+    border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;
+    text-decoration:none;font-size:15px;font-family:-apple-system,sans-serif;font-weight:600;transition:.2s;padding:0;}
+  .share a:hover,.share button.s:hover{transform:translateY(-2px);border-color:var(--accent);color:var(--accent);}
+  .share svg{width:18px;height:18px;fill:currentColor;}
+
+  .section-title{text-align:center;margin:80px 0 8px;font-size:26px;font-weight:400;color:var(--ink);}
+  .section-sub{text-align:center;color:var(--muted);font-size:14px;margin-bottom:40px;font-family:-apple-system,sans-serif;}
+  .reason{background:var(--bg2);border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:10px;padding:20px 22px;margin-bottom:16px;transition:.25s;}
+  .reason:hover{border-left-color:var(--gold);transform:translateX(4px);}
+  .reason .rank{font-family:-apple-system,sans-serif;font-size:12px;color:var(--muted);letter-spacing:.1em;}
+  .reason .en{font-size:18px;color:var(--ink);margin:6px 0 8px;font-weight:600;}
+  .reason .zh{font-size:15px;color:var(--mood);line-height:1.85;}
+
+  footer{text-align:center;margin-top:70px;color:var(--muted);font-size:13px;
+    font-family:-apple-system,sans-serif;line-height:1.9;}
+  footer a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent);}
+  .tools{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);}
+  .tools a{font-weight:600;}
+  .contribute{margin-top:10px;}
+  .hr{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:60px 0;}
+  .longform{max-width:640px;margin:0 auto;padding:0 4px;}
+  .longform p{color:var(--ink);font-size:16px;line-height:1.95;margin:0 0 18px;opacity:.92;}
+  .longform p .k{color:var(--accent);font-weight:600;}
+  .sources{max-width:640px;margin:26px auto 0;font-family:-apple-system,sans-serif;font-size:13px;color:var(--muted);}
+  .sources h3{font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;font-weight:600;}
+  .sources ul{margin:0;padding-left:20px;line-height:1.9;}
+  .sources a{color:var(--gold);text-decoration:none;border-bottom:1px dotted var(--gold);}
+</style>
+</head>
+<body>
+<canvas id="rain"></canvas>
+<svg id="mtn" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
+  <polygon class="m-back" points="0,220 0,118 150,66 320,140 470,54 620,150 780,44 950,128 1100,66 1200,116 1200,220"/>
+  <polygon class="m-front" points="0,220 0,158 180,104 360,178 520,96 700,188 880,88 1050,170 1200,104 1200,220"/>
+</svg>
+<button id="theme" title="切換日間/夜間" onclick="toggleTheme()">☀️</button>
+<div class="content">
+
+  <header>
+    <div class="envelope">🏔️</div>
+    <div class="kicker">護國神山 · Guardian Range</div>
+    <h1>中央山脈,你才是挑戰者
+      <span class="sub">護國神山的颱風戰報——每一句梗,背後都是真實數據</span>
+    </h1>
+  </header>
+
+  <div class="card">
+    <div class="stamp">擋下</div>
+    <div class="letterhead">中央山脈防衛戰 · 案例 #<span id="msid">—</span> · 玉山 3,952m</div>
+    <div id="quote"></div>
+    <div class="sign" id="sign">— 中央山脈</div>
+  </div>
+
+  <div class="btn-row">
+    <button class="primary" onclick="battle()">下一個颱風 · Next typhoon</button>
+    <button onclick="saveImage()">存成圖片 · Save as image</button>
+    <button onclick="copyQuote()">複製這句戰報 · Copy</button>
+  </div>
+
+  <div class="share">
+    <span class="lbl">Share</span>
+    <a id="sh-x" target="_blank" rel="noopener" title="分享到 X / Twitter">
+      <svg viewBox="0 0 24 24"><path d="M18.9 1.9h3.6l-7.9 9 9.3 12.3h-7.3l-5.7-7.5-6.5 7.5H.7l8.4-9.6L0 1.9h7.5l5.2 6.9 6.2-6.9Zm-1.3 19.5h2L6.5 3.9h-2.1l13.2 17.5Z"/></svg>
+    </a>
+    <a id="sh-fb" target="_blank" rel="noopener" title="分享到 Facebook">
+      <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>
+    </a>
+    <a id="sh-line" target="_blank" rel="noopener" title="分享到 LINE">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 5.6 2 10.1c0 4 3.6 7.4 8.4 8 .3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 6-3.5 8.1-6C21.5 13.4 22 11.8 22 10.1 22 5.6 17.5 2 12 2ZM8 12.8H6c-.2 0-.4-.2-.4-.4V8.9c0-.2.2-.4.4-.4s.4.2.4.4V12h1.6c.2 0 .4.2.4.4s-.2.4-.4.4Zm1.6-.4c0 .2-.2.4-.4.4s-.4-.2-.4-.4V8.9c0-.2.2-.4.4-.4s.4.2.4.4v3.5Zm4.2 0c0 .2-.1.3-.3.4h-.1c-.1 0-.3-.1-.3-.2l-1.5-2v1.8c0 .2-.2.4-.4.4s-.4-.2-.4-.4V8.9c0-.2.1-.3.3-.4.1 0 .3 0 .4.2l1.5 2V8.9c0-.2.2-.4.4-.4s.4.2.4.4v3.5Zm3-2.1c.2 0 .4.2.4.4s-.2.4-.4.4h-1.1v.9h1.1c.2 0 .4.2.4.4s-.2.4-.4.4h-1.5c-.2 0-.4-.2-.4-.4V8.9c0-.2.2-.4.4-.4h1.5c.2 0 .4.2.4.4s-.2.4-.4.4h-1.1v.9h1.1Z"/></svg>
+    </a>
+    <a id="sh-th" target="_blank" rel="noopener" title="分享到 Threads">
+      <svg viewBox="0 0 24 24"><path d="M12.2 22h-.1c-2.9 0-5.1-.9-6.6-2.7C4.1 17.6 3.4 15.2 3.4 12v0c0-3.2.7-5.6 2.1-7.3C7 2.9 9.2 2 12.1 2h.1c2.2 0 4 .5 5.4 1.5 1.3 1 2.2 2.3 2.7 4l-2 .6c-.8-2.6-2.6-3.9-6.1-4h0c-2.3 0-4 .7-5 2-1 1.3-1.5 3.2-1.5 5.9v0c0 2.7.5 4.6 1.5 5.9 1 1.3 2.7 2 5 2h0c2.1 0 3.4-.5 4.6-1.6 1.3-1.3 1.3-2.9 1-3.8-.2-.6-.6-1.1-1.2-1.5-.1 1.1-.4 2-1 2.7-.8.9-2 1.4-3.5 1.4-1.1 0-2.1-.3-2.8-.9-.8-.7-1.2-1.6-1.2-2.6 0-2 1.6-3.4 4.2-3.4.7 0 1.4.1 2 .2 0-.5-.2-.9-.4-1.2-.4-.4-.9-.6-1.7-.6h0c-1 0-1.7.4-2.1 1.2l-1.8-1c.8-1.4 2.1-2.1 3.9-2.1h0c2.6 0 4.1 1.6 4.3 4.3l0 .1c1.4.7 2.4 1.8 2.9 3.2.6 1.8.3 4.2-1.6 6.1C16.5 21.3 14.6 22 12.2 22Zm-.7-8.5c-1.6 0-2.3.7-2.3 1.4 0 .8.9 1.3 1.9 1.3.9 0 2.1-.3 2.3-2.4-.6-.2-1.2-.3-1.9-.3Z"/></svg>
+    </a>
+    <button class="s" title="複製連結" onclick="copyLink()">🔗</button>
+    <button class="s" id="native-share" title="系統分享" style="display:none" onclick="nativeShare()">⇪</button>
+  </div>
+
+  <div class="counter" id="counter">中央山脈已擋下 0 個颱風。西部的各位,不客氣。</div>
+
+  <div class="hr"></div>
+
+  <h2 class="section-title">科學原理:護國神山怎麼運作?</h2>
+  <p class="section-sub">How the range works — 每一條都附上來源</p>
+  <div id="reasons"></div>
+
+  <div class="hr"></div>
+
+  <h2 class="section-title">中央山脈真的能擋颱風嗎?</h2>
+  <div class="longform">
+    <p>每次颱風要來,台灣人總會念一句『還好有中央山脈』。這不只是安慰——氣象署前署長<span class="k">鄭明典</span>證實,這座『護國神山』是真的:縱貫全台約 340 公里、多座超過 3,000 公尺的高山,像一道牆,會<span class="k">破壞並削弱</span>從太平洋撲來的颱風。颱風從東部登陸後,低層結構常被地形打散、強度大幅減弱,人口稠密的西部因此多次倖免於難。</p>
+    <p>山脈的威力有時很戲劇性:1958 年的<span class="k">溫妮颱風</span>登陸花蓮後,中心被中央山脈打散,卻在台中東南方誘發一個『副中心』取而代之,再從台灣海峽出海——颱風進得來,出去的已經不是原本的它。</p>
+    <p>但護國神山有它沉重的代價。它擋得了風,卻擋不了雨:同一道山把水氣抬升,<span class="k">迎風面</span>會降下超大豪雨。1996 年賀伯颱風在阿里山降下約 1,987 公釐;2009 年的莫拉克只是中度颱風,卻因地形抬升與移速緩慢,阿里山累積雨量達約 <span class="k">2,884 公釐</span>、超過 200 年重現期,釀成奪走數百條人命的八八風災。護國神山替西部擋下狂風的同時,也把致命的雨水留在了山區——這是我們必須一起記住的另一面。</p>
+    <p style="font-size:14px;color:var(--muted);font-style:italic;">護國神山守住了風,但面對地形雨,防災與撤離永遠不能鬆懈。</p>
+  </div>
+
+  <div class="sources">
+    <h3>資料來源 / Sources</h3>
+    <ul>
+      <li><a href="https://www.ettoday.net/news/20211125/2131472.htm" target="_blank" rel="noopener">ETtoday:鄭明典證實「護國神山」是真的，中央山脈像一道牆破壞颱風</a></li>
+      <li><a href="https://zh.wikipedia.org/wiki/中央山脈" target="_blank" rel="noopener">維基百科:中央山脈(長度、玉山高度、護國神山稱號)</a></li>
+      <li><a href="https://asrad.pccu.edu.tw/dbar/doc_journal/沿臺灣中央山脈前進颱風之地形影響研究/" target="_blank" rel="noopener">文化大學 ASRAD:沿臺灣中央山脈前進颱風之地形影響研究(溫妮副中心、路徑影響)</a></li>
+      <li><a href="https://www.cw.com.tw/article/5114462" target="_blank" rel="noopener">天下雜誌:「護國神山」真能抵擋颱風嗎?</a></li>
+      <li><a href="https://den.ncdr.nat.gov.tw/1132/1188/1204/2447/2505/" target="_blank" rel="noopener">NCDR 全球災害事件簿:莫拉克颱風資訊(2009 八八風災)</a></li>
+      <li><a href="http://mopl.as.ntu.edu.tw/web/ASJ/38/38-1-2.pdf" target="_blank" rel="noopener">臺灣大學:莫拉克颱風綜觀環境與降雨特徵分析(地形雨、迎風面豪雨)</a></li>
+    </ul>
+  </div>
+
+  <footer>
+    護國神山替西部擋風,但地形雨依然致命——請務必記得防災。<br>
+    <span style="opacity:.75">數據會說話,梗只是包裝。願每個颱風季,平安。</span>
+    <div class="contribute" style="margin-top:16px">
+      想算颱風假?去 <a href="https://typhoon.sectools.tw" target="_blank" rel="noopener">颱風假機率計算器</a>。
+    </div>
+    <div class="contribute">
+      想補一句戰報(附來源)?歡迎 <a href="https://github.com/stwater20/central-mountain-range/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">發 PR 貢獻</a> 🏔️
+    </div>
+    <div class="tools">
+      更多工具 / More tools → <a href="https://sectools.tw/tools" target="_blank" rel="noopener">sectools.tw/tools</a>
+    </div>
+  </footer>
+</div>
+
+<!-- 資料檔:想加戰報請編輯 quotes.js;想加原理請編輯 reasons.js。每筆都要附來源。 -->
+<script src="quotes.js"></script>
+<script src="reasons.js"></script>
+<script>
+const QUOTES = (window.QUOTES && window.QUOTES.length) ? window.QUOTES
+  : [{line:"連資料檔都被我擋住了。", fact:"資料載入失敗,但護國神山還在。", src:{name:"—",url:"#"}}];
+const REASONS = window.REASONS || [];
+const signs = ["— 中央山脈","— 護國神山","— 玉山 3952m","— 台灣的東大門守衛","— 一道 340 公里的牆","— 迎風面(濕)"];
+
+let count = 0, current = 0;
+const SITE = location.href.split('#')[0].split('?')[0];
+
+function pick(prev, n){ let i; do{ i=Math.floor(Math.random()*n);}while(i===prev && n>1); return i; }
+
+function updateShare(){
+  const q=QUOTES[current];
+  const text=`「${q.line}」${q.fact}(來源:${q.src.name})`;
+  const u=encodeURIComponent(SITE), t=encodeURIComponent(text);
+  document.getElementById('sh-x').href=`https://twitter.com/intent/tweet?text=${t}&url=${u}`;
+  document.getElementById('sh-fb').href=`https://www.facebook.com/sharer/sharer.php?u=${u}`;
+  document.getElementById('sh-line').href=`https://social-plugins.line.me/lineit/share?url=${u}&text=${t}`;
+  document.getElementById('sh-th').href=`https://www.threads.net/intent/post?text=${t}%20${u}`;
+}
+
+function battle(){
+  const box=document.getElementById('quote');
+  box.style.opacity=0;
+  setTimeout(()=>{
+    current=pick(current,QUOTES.length);
+    const q=QUOTES[current];
+    box.innerHTML=`「${q.line}」<span class="zh">${q.fact}<br><a class="src" href="${q.src.url}" target="_blank" rel="noopener">來源:${q.src.name} ↗</a></span>`;
+    document.getElementById('sign').textContent=signs[Math.floor(Math.random()*signs.length)];
+    document.getElementById('msid').textContent=String(Math.floor(1+Math.random()*99));
+    box.style.opacity=1;
+    count++;
+    document.getElementById('counter').textContent=`中央山脈已擋下 ${count} 個颱風。西部的各位,不客氣。`;
+    updateShare();
+  },300);
+}
+
+function flash(msg){
+  const c=document.getElementById('counter'); const t=c.textContent;
+  c.textContent=msg; setTimeout(()=>c.textContent=t,1600);
+}
+function copyQuote(){
+  const q=QUOTES[current];
+  navigator.clipboard.writeText(`「${q.line}」\n${q.fact}\n來源:${q.src.name} ${q.src.url}`).then(()=>flash("已複製戰報(含來源)到剪貼簿 🏔️")).catch(()=>{});
+}
+function copyLink(){
+  navigator.clipboard.writeText(SITE).then(()=>flash("已複製網站連結 🔗")).catch(()=>{});
+}
+function nativeShare(){
+  const q=QUOTES[current];
+  navigator.share({title:"中央山脈,你才是挑戰者",text:`「${q.line}」${q.fact}(來源:${q.src.name})`,url:SITE}).catch(()=>{});
+}
+
+/* ---- save current report as an image ---- */
+function roundRect(g,x,y,w,h,r){
+  g.beginPath(); g.moveTo(x+r,y);
+  g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r);
+  g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath();
+}
+function wrapText(g,text,maxWidth){
+  const lines=[]; let line='';
+  for(const ch of text){
+    const test=line+ch;
+    if(g.measureText(test).width>maxWidth && line!==''){
+      if(ch===' '){ lines.push(line); line=''; continue; }
+      const sp=line.lastIndexOf(' ');
+      if(sp>0 && /[A-Za-z0-9.,;:!?'"()\-]/.test(ch)){ lines.push(line.slice(0,sp)); line=line.slice(sp+1)+ch; }
+      else { lines.push(line); line=ch; }
+    } else { line=test; }
+  }
+  if(line) lines.push(line);
+  return lines;
+}
+function renderLetterCanvas(){
+  const cs=getComputedStyle(document.documentElement);
+  const v=(n,f)=>{ const s=cs.getPropertyValue(n).trim(); return s||f; };
+  const q=QUOTES[current];
+  const sign=document.getElementById('sign').textContent;
+  const id=document.getElementById('msid').textContent;
+  const W=1080,H=1160;
+  const cv=document.createElement('canvas'); cv.width=W; cv.height=H;
+  const g=cv.getContext('2d');
+
+  g.fillStyle=v('--bg','#0a1310'); g.fillRect(0,0,W,H);
+  const glow=g.createRadialGradient(W/2,-120,60,W/2,-120,780);
+  glow.addColorStop(0,'rgba('+v('--rain','150,185,170')+',0.10)');
+  glow.addColorStop(1,'rgba(0,0,0,0)');
+  g.fillStyle=glow; g.fillRect(0,0,W,H);
+
+  // rain streaks
+  g.strokeStyle='rgba('+v('--rain','150,185,170')+',0.14)'; g.lineWidth=2; g.lineCap='round';
+  for(let i=0;i<80;i++){const x=Math.random()*W,y=Math.random()*H*0.8;g.beginPath();g.moveTo(x,y);g.lineTo(x-4,y+18);g.stroke();}
+
+  g.textAlign='center'; g.textBaseline='alphabetic';
+  g.fillStyle=v('--muted','#6c7d74');
+  g.font='600 24px -apple-system,"PingFang TC",sans-serif';
+  g.fillText('護 國 神 山 · 中 央 山 脈 防 衛 戰', W/2, 92);
+
+  const cx=70,cy=150,cw=940,chh=860,r=26;
+  roundRect(g,cx,cy,cw,chh,r);
+  const cg=g.createLinearGradient(0,cy,0,cy+chh);
+  cg.addColorStop(0,v('--card-grad1','#0f1b16')); cg.addColorStop(1,v('--card-grad2','#0b1511'));
+  g.fillStyle=cg; g.fill();
+  g.lineWidth=1.5; g.strokeStyle=v('--line','#20302a'); g.stroke();
+
+  g.save(); roundRect(g,cx,cy,cw,chh,r); g.clip();
+  g.globalAlpha=.55; g.fillStyle=v('--accent','#5fae82'); g.fillRect(cx,cy,cw,5); g.globalAlpha=1;
+  // mountain silhouette at card bottom
+  g.fillStyle=v('--mtn-front','#0a1712'); g.globalAlpha=.9;
+  g.beginPath(); g.moveTo(cx,cy+chh);
+  const pts=[[0,chh-70],[140,chh-120],[300,chh-64],[430,chh-135],[600,chh-58],[760,chh-140],[900,chh-74],[cw,chh-118],[cw,chh]];
+  pts.forEach(p=>g.lineTo(cx+p[0],cy+p[1])); g.closePath(); g.fill(); g.globalAlpha=1;
+  g.restore();
+
+  const padX=cx+56;
+  let ty=cy+92;
+  g.textAlign='left';
+  g.fillStyle=v('--muted','#6c7d74');
+  g.font='600 21px -apple-system,"PingFang TC",sans-serif';
+  g.fillText('中央山脈防衛戰 · 案例 #'+id+' · 玉山 3,952m', padX, ty);
+  ty+=22;
+  g.strokeStyle=v('--line','#20302a'); g.setLineDash([6,6]); g.lineWidth=1;
+  g.beginPath(); g.moveTo(padX,ty); g.lineTo(cx+cw-56,ty); g.stroke(); g.setLineDash([]);
+  ty+=80;
+
+  g.fillStyle=v('--ink','#cdd8d0');
+  g.font='400 46px "PingFang TC","Songti TC",Georgia,serif';
+  wrapText(g,'「'+q.line+'」',cw-112).forEach(l=>{ g.fillText(l,padX,ty); ty+=60; });
+  ty+=24;
+
+  g.fillStyle=v('--mood','#7fae8f');
+  g.font='28px "PingFang TC","Songti TC","Noto Serif TC",serif';
+  wrapText(g,q.fact,cw-112).forEach(l=>{ g.fillText(l,padX,ty); ty+=42; });
+  ty+=12;
+  g.fillStyle=v('--gold','#c7a24e');
+  g.font='500 22px -apple-system,"PingFang TC",sans-serif';
+  g.fillText('來源:'+q.src.name, padX, ty);
+
+  g.textAlign='right'; g.fillStyle=v('--muted','#6c7d74');
+  g.font='italic 26px "PingFang TC",Georgia,serif';
+  g.fillText(sign, cx+cw-56, cy+chh-84);
+
+  g.save();
+  g.translate(cx+cw-140, cy+120); g.rotate(-15*Math.PI/180);
+  g.globalAlpha=.68; g.strokeStyle=v('--stamp','#5fae82'); g.lineWidth=4;
+  roundRect(g,-96,-36,192,72,6); g.stroke();
+  g.fillStyle=v('--stamp','#5fae82'); g.textAlign='center'; g.textBaseline='middle';
+  g.font='800 34px "PingFang TC",-apple-system,sans-serif';
+  g.fillText('擋 下',0,3);
+  g.restore(); g.globalAlpha=1; g.textBaseline='alphabetic';
+
+  g.textAlign='center'; g.fillStyle=v('--muted','#6c7d74');
+  g.font='500 26px -apple-system,"PingFang TC","Segoe UI Emoji","Apple Color Emoji",sans-serif';
+  g.fillText('central-mountain-range.sectools.tw  🏔️', W/2, cy+chh+70);
+
+  return cv;
+}
+function saveImage(){
+  try{
+    const cv=renderLetterCanvas();
+    cv.toBlob(function(b){
+      if(!b){ flash("圖片產生失敗,再試一次 🥲"); return; }
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(b); a.download='central-mountain-range.png';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+      flash("已存成圖片(含來源),分享科普吧 🏔️");
+    },'image/png');
+  }catch(e){ flash("圖片產生失敗,再試一次 🥲"); }
+}
+
+/* theme */
+function applyTheme(m){
+  document.documentElement.setAttribute('data-theme',m);
+  document.getElementById('theme').textContent = m==='light' ? '🌙' : '☀️';
+}
+function toggleTheme(){
+  const cur=document.documentElement.getAttribute('data-theme')==='light'?'light':'dark';
+  const next=cur==='light'?'dark':'light';
+  applyTheme(next);
+  try{localStorage.setItem('cmr-theme',next);}catch(e){}
+}
+(function(){
+  let saved='dark';
+  try{saved=localStorage.getItem('cmr-theme')|| (matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');}catch(e){}
+  applyTheme(saved);
+})();
+
+document.getElementById('reasons').innerHTML=REASONS.map((r,i)=>
+  `<div class="reason"><div class="rank">原理 #${i+1}</div>
+   <div class="en">${r.title}</div>
+   <div class="zh">${r.zh}<br><a class="src" href="${r.src.url}" target="_blank" rel="noopener">來源:${r.src.name} ↗</a></div></div>`).join('');
+
+if(navigator.share) document.getElementById('native-share').style.display='inline-flex';
+battle();
+
+/* ---- rain ---- */
+const c=document.getElementById('rain'), x=c.getContext('2d');
+let W,H,drops;
+function resize(){W=c.width=innerWidth;H=c.height=innerHeight;
+  drops=Array.from({length:Math.min(160,Math.floor(W/8))},()=>({
+    x:Math.random()*W,y:Math.random()*H,l:10+Math.random()*16,s:4+Math.random()*6,o:.1+Math.random()*.3}));}
+resize(); addEventListener('resize',resize);
+function draw(){
+  x.clearRect(0,0,W,H); x.lineCap='round';
+  const rc=getComputedStyle(document.documentElement).getPropertyValue('--rain').trim();
+  drops.forEach(d=>{
+    x.strokeStyle=`rgba(${rc},${d.o})`; x.lineWidth=1.4;
+    x.beginPath();x.moveTo(d.x,d.y);x.lineTo(d.x-3,d.y+d.l);x.stroke();
+    d.y+=d.s; d.x-=1;
+    if(d.y>H){d.y=-20;d.x=Math.random()*W;}
+  });
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>
